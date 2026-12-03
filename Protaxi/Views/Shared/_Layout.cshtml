@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Protaxi</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/urotaxi-css/bootstrap.css" />
+    <link rel="stylesheet" href="~/urotaxi-css/style.css" />
+    <link rel="stylesheet" href="~/urotaxi-css/responsive.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Protaxi.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="hero_area">
+    <header class="header_section">
+        <div class="container-fluid">
+            <nav class="navbar navbar-expand-lg custom_nav-container">
+
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                    <span>
+                       تاکسی
+                    </span>
+                </a>
+
+                <button class="navbar-toggler" type="button"
+                        data-toggle="collapse"
+                        data-target="#navbarSupportedContent"
+                        aria-controls="navbarSupportedContent"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+                    <div class="d-flex ml-auto flex-column flex-lg-row align-items-center">
+
+                        <ul class="navbar-nav">
+
+                            <li class="nav-item active">
+                                <a class="nav-link"
+                                   asp-controller="Home"
+                                   asp-action="Index">خانه</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">درباره ما</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">خدمات</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">اخبار</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">تماس با ما</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">ورود</a>
+                            </li>
+
+                        </ul>
+
+                    </div>
+                </div>
+
+            </nav>
+        </div>
+    </header>
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <section class="container-fluid footer_section">
+            <div class="container">
+                <p>
+                    &copy; ۱۴۰۵ تمامی حقوق برای تاکسی محفوظ است.
+                </p>
+            </div>
+        </section>
+    </footer>
+    <script src="~/urotaxi-js/jquery-3.4.1.min.js"></script>
+    <script src="~/urotaxi-js/bootstrap.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

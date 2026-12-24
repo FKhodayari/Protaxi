@@ -10,13 +10,8 @@
                 <div class="box">
 
                     <div class="detail-box">
-                        <h4>
-                            به وب‌سایت ما خوش آمدید
-                        </h4>
-
-                        <h1>
-                            تاکسی
-                        </h1>
+                        <h4>به وب‌سایت ما خوش آمدید</h4>
+                        <h1>تاکسی</h1>
                     </div>
 
                     <div id="carouselExampleIndicators"
@@ -33,43 +28,20 @@
 
                         <div class="carousel-inner">
 
-                            <div class="carousel-item active">
-                                <div class="img-box">
-                                    <img src="/images/slider-img.png" alt="تاکسی پروتاکسی">
+                            @for (int i = 0; i < 5; i++)
+                            {
+                                <div class="carousel-item @(i == 0 ? "active" : "")">
+                                    <div class="img-box">
+                                        <img src="/images/slider-img.png" alt="تاکسی پروتاکسی">
+                                    </div>
                                 </div>
-                            </div>
-
-                            <div class="carousel-item">
-                                <div class="img-box">
-                                    <img src="/images/slider-img.png" alt="تاکسی پروتاکسی">
-                                </div>
-                            </div>
-
-                            <div class="carousel-item">
-                                <div class="img-box">
-                                    <img src="/images/slider-img.png" alt="تاکسی پروتاکسی">
-                                </div>
-                            </div>
-
-                            <div class="carousel-item">
-                                <div class="img-box">
-                                    <img src="/images/slider-img.png" alt="تاکسی پروتاکسی">
-                                </div>
-                            </div>
-
-                            <div class="carousel-item">
-                                <div class="img-box">
-                                    <img src="/images/slider-img.png" alt="تاکسی پروتاکسی">
-                                </div>
-                            </div>
+                            }
 
                         </div>
                     </div>
 
                     <div class="btn-box">
-                        <a href="#" class="btn-1">
-                            اطلاعات بیشتر
-                        </a>
+                        <a href="#services" class="btn-1">اطلاعات بیشتر</a>
                     </div>
 
                 </div>
@@ -78,15 +50,11 @@
             <div class="col-lg-4 col-md-5">
                 <div class="slider_form">
 
-                    <h4>
-                        همین حالا تاکسی بگیرید
-                    </h4>
+                    <h4>همین حالا تاکسی بگیرید</h4>
 
                     <form>
                         <input type="text" placeholder="نوع خودرو">
-
                         <input type="text" placeholder="مبدا">
-
                         <input type="text" placeholder="مقصد">
 
                         <div class="btm_input">
@@ -104,3 +72,151 @@
         </div>
     </div>
 </section>
+
+
+@section BelowHero {
+
+    <!-- بخش خدمات -->
+    <section id="services" class="service_section layout_padding">
+
+        <div class="container">
+
+            <div class="heading_container">
+                <h2>
+                    خدمات <br>
+                    تاکسی ما
+                </h2>
+            </div>
+
+            <div class="service_container">
+
+                <div class="box">
+                    <div class="img-box">
+                        <img src="/images/delivery-man.png" alt="راننده اختصاصی">
+                    </div>
+
+                    <div class="detail-box">
+                        <h5>راننده اختصاصی</h5>
+
+                        <p>
+                            با استفاده از خدمات راننده اختصاصی، سفری راحت و مطمئن را تجربه کنید.
+                        </p>
+
+                        <a href="#">اطلاعات بیشتر</a>
+                    </div>
+                </div>
+
+                <div class="box">
+                    <div class="img-box">
+                        <img src="/images/airplane.png" alt="انتقال فرودگاهی">
+                    </div>
+
+                    <div class="detail-box">
+                        <h5>انتقال فرودگاهی</h5>
+
+                        <p>
+                            برای رفت‌وآمد به فرودگاه، سفری آسان و به‌موقع با پروتاکسی داشته باشید.
+                        </p>
+
+                        <a href="#">اطلاعات بیشتر</a>
+                    </div>
+                </div>
+
+                <div class="box">
+                    <div class="img-box">
+                        <img src="/images/backpack.png" alt="انتقال بار">
+                    </div>
+
+                    <div class="detail-box">
+                        <h5>انتقال بار و چمدان</h5>
+
+                        <p>
+                            وسایل و چمدان‌های خود را با خیال راحت به مقصد موردنظر منتقل کنید.
+                        </p>
+
+                        <a href="#">اطلاعات بیشتر</a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- بخش اخبار -->
+    <section id="news" class="news_section layout_padding">
+
+        <div class="container">
+
+            <div class="heading_container">
+                <h2>اخبار</h2>
+            </div>
+
+            <div class="news_container">
+
+                <div class="box">
+                    <div class="img-box">
+                        <img src="/images/news-img.jpg" alt="اخبار پروتاکسی">
+                    </div>
+
+                    <div class="date-box">
+                        <h6>۲۴ آذر ۱۴۰۵</h6>
+                    </div>
+
+                    <div class="detail-box">
+                        <h5>خدمات جدید پروتاکسی</h5>
+
+                        <p>
+                            با خدمات جدید پروتاکسی، سفرهای شهری خود را
+                            راحت‌تر و سریع‌تر انجام دهید.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="box">
+                    <div class="img-box">
+                        <img src="/images/news-img.jpg" alt="خدمات حمل و نقل">
+                    </div>
+
+                    <div class="date-box">
+                        <h6>۲۰ آذر ۱۴۰۵</h6>
+                    </div>
+
+                    <div class="detail-box">
+                        <h5>سفر آسان و مطمئن</h5>
+
+                        <p>
+                            هدف ما فراهم کردن سفری امن، راحت و قابل اعتماد
+                            برای تمام مسافران است.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="box">
+                    <div class="img-box">
+                        <img src="/images/news-img.jpg" alt="خودروهای تاکسی">
+                    </div>
+
+                    <div class="date-box">
+                        <h6>۱۵ آذر ۱۴۰۵</h6>
+                    </div>
+
+                    <div class="detail-box">
+                        <h5>توسعه خدمات تاکسی</h5>
+
+                        <p>
+                            پروتاکسی همواره در تلاش است کیفیت خدمات
+                            حمل‌ونقل خود را افزایش دهد.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+}

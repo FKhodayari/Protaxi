@@ -1,3 +1,4 @@
+
 using Microsoft.AspNetCore.Mvc;
 using Protaxi.Models;
 using System.Diagnostics;
@@ -11,6 +12,14 @@ namespace Protaxi.Controllers
             return View();
         }
 
+        public IActionResult Services()
+        {
+            return View();
+        }
+        public IActionResult News()
+        {
+            return View();
+        }
         public IActionResult Privacy()
         {
             return View();

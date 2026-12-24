@@ -29,3 +29,39 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+.service_section .container {
+    max-width: 100%;
+    width: 100%;
+    border: none;
+}
+.news_section {
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+
+
+.service_section .service_container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+    .service_section .service_container .box {
+        flex: 1 1 0;
+        min-width: 0;
+        text-align: center;
+    }
+
+        .service_section .service_container .box .detail-box {
+            width: 100%;
+            margin-top: 15px;
+        }
+
+            .service_section .service_container .box .detail-box p {
+                white-space: normal !important;
+                overflow-wrap: break-word;
+                line-height: 1.8;
+                text-align: center;
+            }

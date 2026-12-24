@@ -1,96 +1,141 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿@{
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+    var isHomePage = currentAction == "Index";
+}
+
+<!DOCTYPE html>
+<html lang="fa" dir="ltr">
+
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Protaxi</title>
+
     <script type="importmap"></script>
+
     <link rel="stylesheet" href="~/urotaxi-css/bootstrap.css" />
     <link rel="stylesheet" href="~/urotaxi-css/style.css" />
     <link rel="stylesheet" href="~/urotaxi-css/responsive.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Protaxi.styles.css" asp-append-version="true" />
 </head>
-<body>
+
+<body class="@(isHomePage ? "" : "sub_page")">
+
     <div class="hero_area">
-    <header class="header_section">
-        <div class="container-fluid">
-            <nav class="navbar navbar-expand-lg custom_nav-container">
 
-                <a class="navbar-brand" asp-controller="Home" asp-action="Index">
-                    <span>
-                       تاکسی
-                    </span>
-                </a>
+        <header class="header_section">
+            <div class="container-fluid">
 
-                <button class="navbar-toggler" type="button"
-                        data-toggle="collapse"
-                        data-target="#navbarSupportedContent"
-                        aria-controls="navbarSupportedContent"
-                        aria-expanded="false"
-                        aria-label="Toggle navigation">
+                <nav class="navbar navbar-expand-lg custom_nav-container">
 
-                    <span class="navbar-toggler-icon"></span>
-                </button>
+                    <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                        <span>پروتاکسی</span>
+                    </a>
 
-                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <button class="navbar-toggler" type="button"
+                            data-toggle="collapse"
+                            data-target="#navbarSupportedContent"
+                            aria-controls="navbarSupportedContent"
+                            aria-expanded="false"
+                            aria-label="Toggle navigation">
 
-                    <div class="d-flex ml-auto flex-column flex-lg-row align-items-center">
+                        <span class="s-1"></span>
+                        <span class="s-2"></span>
+                        <span class="s-3"></span>
+                    </button>
 
-                        <ul class="navbar-nav">
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
 
-                            <li class="nav-item active">
-                                <a class="nav-link"
-                                   asp-controller="Home"
-                                   asp-action="Index">خانه</a>
-                            </li>
+                        <div class="d-flex mx-auto flex-column flex-lg-row align-items-center">
 
-                            <li class="nav-item">
-                                <a class="nav-link" href="#">درباره ما</a>
-                            </li>
+                            <ul class="navbar-nav">
 
-                            <li class="nav-item">
-                                <a class="nav-link" href="#">خدمات</a>
-                            </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-controller="Home" asp-action="Index">
+                                        خانه
+                                    </a>
+                                </li>
 
-                            <li class="nav-item">
-                                <a class="nav-link" href="#">اخبار</a>
-                            </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#">
+                                        درباره ما
+                                    </a>
+                                </li>
 
-                            <li class="nav-item">
-                                <a class="nav-link" href="#">تماس با ما</a>
-                            </li>
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       asp-controller="Home"
+                                       asp-action="Index"
+                                       asp-fragment="services">
+                                        خدمات
+                                    </a>
+                                </li>
 
-                            <li class="nav-item">
-                                <a class="nav-link" href="#">ورود</a>
-                            </li>
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       asp-controller="Home"
+                                       asp-action="Index"
+                                       asp-fragment="news">
+                                        اخبار
+                                    </a>
+                                </li>
 
-                        </ul>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#">
+                                        تماس با ما
+                                    </a>
+                                </li>
 
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#">
+                                        ورود
+                                    </a>
+                                </li>
+
+                            </ul>
+
+                        </div>
                     </div>
-                </div>
 
-            </nav>
-        </div>
-    </header>
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
+                </nav>
+            </div>
+        </header>
+
+        @if (isHomePage)
+        {
+            <main role="main">
+                @RenderBody()
+            </main>
+        }
+
     </div>
 
-    <footer class="border-top footer text-muted">
+    @if (!isHomePage)
+    {
+        <main role="main">
+            @RenderBody()
+        </main>
+    }
+
+    @if (isHomePage)
+    {
+        @await RenderSectionAsync("BelowHero", required: false)
+    }
+
+    <footer>
         <section class="container-fluid footer_section">
             <div class="container">
-                <p>
-                    &copy; ۱۴۰۵ تمامی حقوق برای تاکسی محفوظ است.
-                </p>
+                <p>&copy; ۱۴۰۵ تمامی حقوق برای پروتاکسی محفوظ است.</p>
             </div>
         </section>
     </footer>
+
     <script src="~/urotaxi-js/jquery-3.4.1.min.js"></script>
     <script src="~/urotaxi-js/bootstrap.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+
     @await RenderSectionAsync("Scripts", required: false)
+
 </body>
 </html>

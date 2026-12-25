@@ -9,6 +9,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>@ViewData["Title"] - Protaxi</title>
 
     <script type="importmap"></script>
@@ -16,21 +17,32 @@
     <link rel="stylesheet" href="~/urotaxi-css/bootstrap.css" />
     <link rel="stylesheet" href="~/urotaxi-css/style.css" />
     <link rel="stylesheet" href="~/urotaxi-css/responsive.css" />
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Protaxi.styles.css" asp-append-version="true" />
+
 </head>
 
 <body class="@(isHomePage ? "" : "sub_page")">
 
     <div class="hero_area">
 
+       
         <header class="header_section">
+
             <div class="container-fluid">
 
                 <nav class="navbar navbar-expand-lg custom_nav-container">
 
-                    <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                    <a class="navbar-brand"
+                       asp-controller="Home"
+                       asp-action="Index">
+
                         <span>پروتاکسی</span>
+
                     </a>
 
                     <button class="navbar-toggler" type="button"
@@ -43,6 +55,7 @@
                         <span class="s-1"></span>
                         <span class="s-2"></span>
                         <span class="s-3"></span>
+
                     </button>
 
                     <div class="collapse navbar-collapse" id="navbarSupportedContent">
@@ -51,42 +64,51 @@
 
                             <ul class="navbar-nav">
 
+                               
                                 <li class="nav-item">
-                                    <a class="nav-link" asp-controller="Home" asp-action="Index">
+                                    <a class="nav-link"
+                                       asp-controller="Home"
+                                       asp-action="Index">
                                         خانه
                                     </a>
                                 </li>
 
+                              
                                 <li class="nav-item">
-                                    <a class="nav-link" href="#">
+                                    <a class="nav-link"
+                                       asp-controller="Home"
+                                       asp-action="About">
                                         درباره ما
                                     </a>
                                 </li>
 
+                                
                                 <li class="nav-item">
                                     <a class="nav-link"
                                        asp-controller="Home"
-                                       asp-action="Index"
-                                       asp-fragment="services">
+                                       asp-action="Services">
                                         خدمات
                                     </a>
                                 </li>
 
+                              
                                 <li class="nav-item">
                                     <a class="nav-link"
                                        asp-controller="Home"
-                                       asp-action="Index"
-                                       asp-fragment="news">
+                                       asp-action="News">
                                         اخبار
                                     </a>
                                 </li>
 
                                 <li class="nav-item">
-                                    <a class="nav-link" href="#">
+                                    <a class="nav-link"
+                                       asp-controller="Home"
+                                       asp-action="Contact">
                                         تماس با ما
                                     </a>
                                 </li>
 
+                              
                                 <li class="nav-item">
                                     <a class="nav-link" href="#">
                                         ورود
@@ -96,10 +118,13 @@
                             </ul>
 
                         </div>
+
                     </div>
 
                 </nav>
+
             </div>
+
         </header>
 
         @if (isHomePage)
@@ -111,6 +136,11 @@
 
     </div>
 
+    @if (isHomePage)
+    {
+        @await RenderSectionAsync("BelowHero", required: false)
+    }
+
     @if (!isHomePage)
     {
         <main role="main">
@@ -118,24 +148,63 @@
         </main>
     }
 
-    @if (isHomePage)
-    {
-        @await RenderSectionAsync("BelowHero", required: false)
-    }
-
+    <!-- فوتر -->
     <footer>
+
         <section class="container-fluid footer_section">
+
             <div class="container">
-                <p>&copy; ۱۴۰۵ تمامی حقوق برای پروتاکسی محفوظ است.</p>
+                <p>
+                    &copy; ۱۴۰۵ تمامی حقوق برای پروتاکسی محفوظ است.
+                </p>
             </div>
+
         </section>
+
     </footer>
 
+    <!-- فایل‌های جاوااسکریپت -->
     <script src="~/urotaxi-js/jquery-3.4.1.min.js"></script>
+
     <script src="~/urotaxi-js/bootstrap.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+
+            if ($(".owl-carousel").length > 0) {
+
+                $(".owl-carousel").owlCarousel({
+                    loop: true,
+                    margin: 20,
+                    nav: true,
+                    navText: [],
+                    autoplay: true,
+                    autoplayHoverPause: true,
+
+                    responsive: {
+                        0: {
+                            items: 1
+                        },
+                        768: {
+                            items: 2
+                        },
+                        1000: {
+                            items: 2
+                        }
+                    }
+                });
+
+            }
+
+        });
+    </script>
+
     <script src="~/js/site.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
 
 </body>
+
 </html>

@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="Protaxi.Database/Protaxi.Database.csproj" Id="0aae5476-5e8f-435b-a372-a13b483501a0" />
   <Project Path="Protaxi/Protaxi.csproj" />
 </Solution>
